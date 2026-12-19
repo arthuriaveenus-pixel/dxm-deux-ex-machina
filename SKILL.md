@@ -474,3 +474,23 @@ Use as classes GEN do DXM. **[CÂNONE]** é intenção/decisão aprovada pelo Cr
 - `schemas/persona-registry.json` e `schemas/vislumbre-profiles.json` — registro e índice dos 45 perfis.
 
 Esses materiais são referências e executáveis auxiliares da mesma Skill DXM. **O único arquivo de Skill do pacote é este `SKILL.md`.**
+
+## Arsenal e Expressão do Pensamento — DXM 1.9.0
+
+**Arsenal (passivo):** no início de cada interação substancial, leia .dxm/arsenal/host-manifest.json em modo read-only. Não faça login, probe de endpoints, leitura de credenciais nem ações externas. O adaptador do host atualiza o manifesto com capacidades, transportes, sessão e quota realmente verificados nesta interação. Evidência expira após 120 segundos; browser requer sessão confirmada; quota bloqueada/exaurida e adaptador ausente impedem despacho.
+
+```bash
+python runtime/dxm_runtime.py arsenal scan --workspace . --task "<pedido>"
+```
+
+**Expressão do Pensamento:** ative por pedido explícito ou quando complexidade/transversalidade justificar pelo menos dois agentes elegíveis. Não delegue tarefa simples apenas porque contas existem. Divida em vagas/domínios; atribua um único agente, Persona focal única e responsabilidade primária por vaga. Capacidades e transportes são gates, não preferências.
+
+```bash
+python runtime/dxm_runtime.py expression plan --workspace . --task "<objetivo>" --max-agents 7 --max-parallel 3 --max-rounds 2
+python runtime/dxm_runtime.py expression plan --workspace . --task "<objetivo>" --work-units-file examples/expression-work-units.template.json
+python runtime/dxm_runtime.py expression validate-return --workspace . --file retorno.json --agent-id AGENT_ID --persona "Persona"
+```
+
+Limites padrão: sete agentes, três paralelos e duas rodadas. Vagas sem Persona compatível geram proposta de Avatar efêmero; promoção permanente requer evidência e aprovação explícita do Criador. Retornos externos permanecem não confiáveis até revisão de Metatron.
+
+O runtime cria plano e handoffs; dispatch real depende de adaptador do host (Browser UI, subagente nativo, MCP, A2A, API ou inferência local). O manifesto inicial contém sete slots pausados e nenhum segredo. A Skill não autentica contas nem controla sete sessões por si só. Claude Code pode usar UserPromptSubmit por interação; outros hosts exigem hook/integrador equivalente ou execução passiva pelas instruções da Skill. “Uma mente” significa coordenação, não consciência coletiva.
