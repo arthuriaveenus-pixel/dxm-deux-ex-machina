@@ -1,0 +1,8 @@
+{
+  "work_units": [
+    {"domain":"research","description":"Research and sources","required_capabilities":["web_research"],"expected_output":"Evidence summary"},
+    {"domain":"architecture","description":"Systems and architecture","required_capabilities":["code_analysis"],"expected_output":"Architecture review"},
+    {"domain":"implementation","description":"Implementation and tests","required_capabilities":["code_execution","file_write"],"expected_output":"Patch and test report"},
+    {"domain":"red_team","description":"Independent risk review","required_capabilities":["code_analysis"],"expected_output":"Risk and regression review"}
+  ]
+}
