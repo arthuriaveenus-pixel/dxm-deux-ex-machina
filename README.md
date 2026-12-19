@@ -138,3 +138,9 @@ A distribuição atual contém 49 módulos/arquivos Python, 18 artefatos JSON, s
 
 **`_lybyd0` — autor e mantenedor do projeto.**  
 O nome DXM, sua nomenclatura conceitual e os módulos listados descrevem a arquitetura deste projeto. Referências a Claude, MCP, Ollama e outros serviços indicam plataformas e integrações-alvo, não uma declaração de autoria por esses fornecedores.
+
+## DXM 1.9.0 — Arsenal + Expressão do Pensamento
+
+A 1.9.0 adiciona leitura passiva de capacidades por interação, inventário de transportes e agentes verificados, orquestração proporcional, alocação um-para-um de Persona focal por agente, propostas de Avatar efêmero para lacunas de especialidade e validação de retornos antes da síntese. O contrato é agnóstico de provedor, mas dispatch real exige adaptador do host (Browser UI, subagentes nativos, MCP, A2A, API ou inferência local). Nenhuma Skill pode, sozinha, autenticar ou controlar sete contas externas.
+
+O pacote completo 1.9.0 inclui runtime, schemas, hooks, testes e auditoria. Claude Code pode instalar o hook UserPromptSubmit; outros hosts dependem de hook ou integrador equivalente. Consulte UPDATE-1.9.0.md, AUDITORIA-VALIDACAO-1.9.0.md e references/39-arsenal-capability-discovery.md / references/40-expressao-do-pensamento.md.
