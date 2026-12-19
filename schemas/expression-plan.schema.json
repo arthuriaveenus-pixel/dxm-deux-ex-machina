@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DXM Expressao Plan",
+  "type": "object",
+  "required": [
+    "activated",
+    "assignments",
+    "dispatch_batches",
+    "one_persona_per_agent"
+  ],
+  "properties": {
+    "activated": {
+      "type": "boolean"
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent_id",
+          "persona",
+          "primary_domain"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string"
+          },
+          "persona": {
+            "type": "string"
+          },
+          "primary_domain": {
+            "type": "string"
+          },
+          "secondary_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "dispatch_batches": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "one_persona_per_agent": {
+      "const": true
+    },
+    "proposed_specialties": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unassigned_domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}
