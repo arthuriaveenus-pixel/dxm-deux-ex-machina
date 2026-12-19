@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DXM Arsenal Host Manifest",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "observed_at",
+    "capabilities",
+    "agents"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "1.0"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "state"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "available",
+                  "declared",
+                  "conditional",
+                  "unavailable",
+                  "paused"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "agents": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "transport",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "transport": {
+            "enum": [
+              "browser_ui",
+              "native_subagent",
+              "mcp",
+              "a2a",
+              "api",
+              "local"
+            ]
+          },
+          "status": {
+            "enum": [
+              "available",
+              "declared",
+              "conditional",
+              "unavailable",
+              "paused"
+            ]
+          },
+          "verified_this_turn": {
+            "type": "boolean"
+          },
+          "session_verified": {
+            "type": "boolean"
+          },
+          "quota_state": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "specialties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "max_parallel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
